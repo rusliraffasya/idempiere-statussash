@@ -4,7 +4,7 @@
 StatusSash adds a stitched diagonal sash to the corner of every iDempiere window tab that
 shows the current record's **DocStatus**: Drafted, In Progress, Completed, Closed, Voided, and more.
 
-![StatusSash preview](docs/statussash-preview.png)
+https://github.com/rusliraffasya/idempiere-statussash/blob/main/statussash-preview.png
 
 *Illustration of the sash design. Replace it with a screenshot from your own iDempiere before you publish.*
 
