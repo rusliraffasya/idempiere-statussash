@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: StatusSash for iDempiere
 Bundle-Description: Diagonal DocStatus sash (ribbon) on every iDempiere window tab
 Bundle-SymbolicName: idempiere.statussash;singleton:=true
-Bundle-Version: 1.0.0
+Bundle-Version: 1.0.1
 Bundle-Vendor: iDempiere Community
 Bundle-License: GPL-2.0
 Bundle-Activator: idempiere.statussash.Activator

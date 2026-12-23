@@ -4,7 +4,7 @@
 StatusSash adds a stitched diagonal sash to the corner of every iDempiere window tab that
 shows the current record's **DocStatus**: Drafted, In Progress, Completed, Closed, Voided, and more.
 
-https://github.com/rusliraffasya/idempiere-statussash/blob/main/statussash-preview.png
+![StatusSash preview](docs/statussash-preview.png)
 
 *Illustration of the sash design. Replace it with a screenshot from your own iDempiere before you publish.*
 
@@ -20,7 +20,7 @@ https://github.com/rusliraffasya/idempiere-statussash/blob/main/statussash-previ
 
 ## Installation
 1. Open the Felix Web Console: `http://<server>:8080/osgi/system/console/bundles`
-2. Click **Install/Update…**, tick **Start Bundle**, choose `idempiere.statussash_1.0.0.jar`, then click **Install or Update**.
+2. Click **Install/Update…**, tick **Start Bundle**, choose `idempiere.statussash_1.0.1.jar`, then click **Install or Update**.
 3. Check that the bundle is **Active**, then log in again or press Ctrl+F5 in the browser.
 
 To uninstall, stop or uninstall the bundle `idempiere.statussash` in the Felix console.
@@ -49,7 +49,7 @@ StatusSash uses the defaults below when no record exists.
 | STATUSSASH_COLOR_WC | #7719aa | Waiting Confirmation |
 | STATUSSASH_COLOR_WP | #7719aa | Waiting Payment |
 | STATUSSASH_COLOR_IN | #b8860b | Invalid |
-| STATUSSASH_COLOR_UNKNOWN | #6a6d70 | Any other / custom status code |
+| STATUSSASH_COLOR_UNKNOWN | #6a6d70 | Unknown (`??`), custom status codes and any other value |
 | STATUSSASH_COLOR_INACTIVE | #354a5f | Inactive record |
 
 Changes apply on the next record navigation. Run **Cache Reset** or log in again if a value does not take effect.
@@ -63,12 +63,17 @@ corner. The sash is not a ZK component, so it does not affect ZK layout or flex 
 - Designed for iDempiere **8.2 up to 13** (Java 11 bytecode, so it runs on Java 11, 17 and 21).
 - It uses only long-standing, stable APIs: ZK `UiLifeCycle`, `IADTabpanel.getGridTab()`,
   `GridTab` data status events, `MRefList` and `MSysConfig`.
-- Tested on: _fill in your tested version(s) before publishing_.
+- Tested on: iDempiere 11.
 
 ## Build from source
 Import the project into your iDempiere Eclipse workspace (File > Import > Existing Projects),
 then use Export > Deployable plug-ins and fragments.
 Dependencies: `org.adempiere.base`, `org.adempiere.ui.zk`, and the ZK packages.
+
+## Changelog
+
+- **1.0.1**: Unknown (`??`) and custom status codes now use the `STATUSSASH_COLOR_UNKNOWN` color. Before, they showed a sash without a background color.
+- **1.0.0**: First release.
 
 ## License
 GPL-2.0, the same license as iDempiere. See `LICENSE`.

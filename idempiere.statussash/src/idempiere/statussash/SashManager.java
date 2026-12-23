@@ -83,7 +83,7 @@ public final class SashManager {
 					String name = null;
 					try { name = MRefList.getListName(Env.getCtx(), AD_REFERENCE_DOCSTATUS, code); } catch (Throwable t) { /* ignore */ }
 					text = (name == null || name.isEmpty()) ? code : name;
-					if (!code.matches("[A-Z?]{2}")) code = "unknown";
+					if (!hasColor(code)) code = "unknown"; // ??, custom codes and anything else use the UNKNOWN color
 				} else if (MSysConfig.getBooleanValue("STATUSSASH_INACTIVE", true) && tab.getField("IsActive") != null) {
 					Object act = tab.getValue("IsActive");
 					if (Boolean.FALSE.equals(act) || "N".equals(act)) {
@@ -104,6 +104,14 @@ public final class SashManager {
 		{"VO", "#c43e1c"}, {"RE", "#c43e1c"}, {"NA", "#c43e1c"}, {"AP", "#038387"},
 		{"WC", "#7719aa"}, {"WP", "#7719aa"}, {"IN", "#b8860b"}, {"unknown", "#6a6d70"}, {"inactive", "#354a5f"}
 	};
+
+	/** True when the status code has its own color rule (DR, CO, ...). */
+	static boolean hasColor(String code) {
+		for (String[] c : COLORS) {
+			if (c[0].equals(code) && !"unknown".equals(code) && !"inactive".equals(code)) return true;
+		}
+		return false;
+	}
 
 	/** CSS pita; warna bisa diganti lewat SysConfig STATUSSASH_COLOR_<KODE>. */
 	static String css() {
