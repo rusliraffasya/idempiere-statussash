@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: StatusSash for iDempiere
+Bundle-Description: Diagonal DocStatus sash (ribbon) on every iDempiere window tab
+Bundle-SymbolicName: idempiere.statussash;singleton:=true
+Bundle-Version: 1.0.0
+Bundle-Vendor: iDempiere Community
+Bundle-License: GPL-2.0
+Bundle-Activator: idempiere.statussash.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Require-Bundle: org.adempiere.base,
+ org.adempiere.ui.zk
+Import-Package: org.osgi.framework,
+ org.zkoss.zk.ui,
+ org.zkoss.zk.ui.event,
+ org.zkoss.zk.ui.util
+Bundle-ClassPath: .
